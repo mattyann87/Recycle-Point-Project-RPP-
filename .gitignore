@@ -1,0 +1,27 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local databases and user data
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+
+# Certificates, keys, and local secrets
+*.pem
+*.key
+*.crt
+.env
+.env.*
+!.env.example
+
+# Node dependencies and generated assets
+node_modules/
+.vscode/
+
+# Django collected static files and local logs
+staticfiles/
+*.log
+.DS_Store

@@ -1,0 +1,11 @@
+{
+  "name": "リサイクルポイント端末",
+  "short_name": "リサイクル端末",
+  "start_url": "/terminal/",
+  "display": "standalone",
+  "background_color": "#10261c",
+  "theme_color": "#16814b",
+  "icons": [
+    { "src": "/static/recycle/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

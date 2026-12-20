@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b87924">
+  <title>営業ポイント端末</title>
+  {% load static %}
+  <link rel="manifest" href="/manifest.json">
+  <style>
+    body { margin: 0; min-height: 100vh; background: #241a10; color: white; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+    .card { width: min(520px, 100%); text-align: center; }
+    #reader { width: 100%; max-width: 420px; margin: 20px auto; border-radius: 18px; overflow: hidden; background: white; }
+    #reader button { background: #b87924; color: white; border: 0; border-radius: 8px; padding: 10px 14px; }
+    #start-camera { width: 100%; border: 0; border-radius: 10px; background: #b87924; color: white; padding: 14px; font-weight: 700; }
+    .logout { border: 0; background: transparent; color: #f1d2a8; text-decoration: underline; padding: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>ポイント利用端末</h1>
+      <p>利用者のQRコードをカメラに映してください。</p>
+      <div id="reader"></div>
+      <button id="start-camera" type="button">カメラを起動する</button>
+      <p id="scan-status">カメラ起動ボタンを押してください。</p>
+      <p>スタッフ：{{ request.user.username }}</p>
+      <form method="post" action="{% url 'recycle:staff_logout' %}">{% csrf_token %}<button class="logout" type="submit">営業モードを終了</button></form>
+    </div>
+  </main>
+  <script src="/static/recycle/html5-qrcode.min.js"></script>
+  <script>
+    const status = document.getElementById("scan-status");
+    const reader = new Html5Qrcode("reader");
+    const startButton = document.getElementById("start-camera");
+
+    startButton.addEventListener("click", () => {
+      if (!window.isSecureContext) {
+        status.textContent = "カメラにはHTTPS接続が必要です。";
+        return;
+      }
+      status.textContent = "カメラを起動しています…";
+      reader.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 280, height: 280 } },
+        (text) => {
+          if (text.includes("/scan/")) {
+            status.textContent = "利用者QRを読み取りました。";
+            reader.stop().finally(() => { window.location.href = text.replace("/scan/", "/sales/spend/"); });
+          }
+        },
+        () => {}
+      ).then(() => {
+        status.textContent = "利用者のQRコードを映してください。";
+        startButton.style.display = "none";
+      }).catch(() => {
+        status.textContent = "カメラを起動できませんでした。ブラウザのカメラ許可を確認してください。";
+      });
+    });
+
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+  </script>
+</body>
+</html>

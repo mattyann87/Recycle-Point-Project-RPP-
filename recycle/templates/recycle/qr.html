@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マイQRコード</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #eef5f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #18372b; }
+    main { width: min(420px, calc(100% - 32px)); text-align: center; background: white; border-radius: 18px; padding: 24px; box-sizing: border-box; }
+    img { width: min(280px, 100%); height: auto; }
+    a { display: inline-block; margin-top: 16px; color: #16814b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>マイQRコード</h1>
+    <img src="data:image/png;base64,{{ encoded_qr }}" alt="ユーザーQRコード">
+    <p>{{ request.user.username }}</p>
+    <a href="{% url 'recycle:dashboard' %}">ダッシュボードへ戻る</a>
+  </main>
+</body>
+</html>

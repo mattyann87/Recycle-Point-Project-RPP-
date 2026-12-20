@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ログイン</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #eef5f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    form { width: min(360px, calc(100% - 32px)); background: white; padding: 24px; border-radius: 18px; box-sizing: border-box; }
+    input { width: 100%; padding: 12px; margin: 6px 0 16px; box-sizing: border-box; }
+    button { width: 100%; border: 0; border-radius: 10px; background: #16814b; color: white; padding: 14px; font-weight: 700; }
+    a { color: #16814b; }
+  </style>
+</head>
+<body>
+  <form method="post">
+    {% csrf_token %}
+    <h1>ログイン</h1>
+    {{ form.as_p }}
+    <button type="submit">ログイン</button>
+    <p><a href="{% url 'recycle:install_certificate' %}">スマートフォン用証明書をダウンロード</a></p>
+  </form>
+</body>
+</html>
