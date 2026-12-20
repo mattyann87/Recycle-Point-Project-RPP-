@@ -191,3 +191,28 @@ class RecycleMvpTests(TestCase):
         self.assertContains(response, "+10")
         self.assertContains(response, "-3")
         self.assertNotContains(response, "+-3")
+
+    def test_admin_can_create_more_than_three_users(self):
+        admin_user = User.objects.create_superuser(
+            username="siteadmin",
+            email="admin@example.com",
+            password="adminpass123",
+        )
+        self.client.force_login(admin_user)
+        add_url = reverse("admin:auth_user_add")
+
+        for index in range(4):
+            username = f"member{index}"
+            response = self.client.post(
+                add_url,
+                {
+                    "username": username,
+                    "password1": "MemberPass123!",
+                    "password2": "MemberPass123!",
+                    "_save": "Save",
+                },
+                follow=True,
+            )
+            self.assertEqual(response.status_code, 200)
+            self.assertTrue(User.objects.filter(username=username).exists())
+            self.assertTrue(Profile.objects.filter(user__username=username).exists())
